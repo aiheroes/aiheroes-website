@@ -9,7 +9,7 @@ import HsSteps from '../../../components/hs/HsSteps.astro';
 import HsCtaBand from '../../../components/hs/HsCtaBand.astro';
 import HsContact from '../../../components/hs/HsContact.astro';
 import HsIcon from '../../../components/hs/HsIcon.astro';
-import { FOUNDERS, FOUNDER_ORDER, personSchema, type FounderId } from '../../../data/team';
+import { FOUNDERS, FOUNDER_ORDER, TEAM_MEMBERS, personSchema, type FounderId } from '../../../data/team';
 import { zet } from '../../../components/hs/hs';
 
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Over ons', href: '/nl/over-ons' }];
@@ -60,6 +60,23 @@ const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   ))}
   </div>
 
+  <!-- Team members next to the founders: a smaller entry, no calendar button (src/data/team.ts). -->
+  <HsSection title="Ook in het *team*">
+    <ul class="team-members">
+      {TEAM_MEMBERS.map((m, i) => (
+        <li class="team-member" id={m.id} data-item style={`--i:${i + 1}`}>
+          <div class="team-member__photo"><img src={m.photo} alt={`Portret van ${m.name}`} width="900" height="1200" loading="lazy" decoding="async" /></div>
+          <div class="team-member__text">
+            <h3 class="hs-title">{zet(m.name)}</h3>
+            <p class="team-member__role">{m.role}</p>
+            <p class="hs-body">{zet(m.bio)}</p>
+            {m.linkedin && <a class="hs-link" href={m.linkedin} target="_blank" rel="noopener">LinkedIn<HsIcon name="arrow-up-right" /></a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </HsSection>
+
   <HsSection tone="paper" title="Hoe we *samenwerken*" lede="In een startsprint en een bouw komen de drie rollen samen. Je hebt één aanspreekpunt per fase.">
     <HsSteps
       items={[
@@ -101,5 +118,17 @@ const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   .team-person .team-person__photo img { clip-path: inset(0 0 0 0); transition: clip-path .9s var(--ease); }
   @media (prefers-reduced-motion: reduce) {
     :global(.hs-js) .team-person:not(.is-in) .team-person__photo img { clip-path: none; }
+  }
+
+  .team-members { display: grid; gap: max(2.5rem, var(--module)); max-width: 64rem; }
+  .team-member { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+  .team-member__photo { position: relative; width: min(100%, 15rem); aspect-ratio: 3 / 4; overflow: hidden; background: var(--dark); }
+  .team-member__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: contrast(1.05) url(#hs-duo-blue); }
+  .team-member__text { display: grid; gap: .75rem; justify-items: start; }
+  .team-member__role { font-weight: 600; color: var(--micro-on-light); margin-top: -.25rem; }
+  .team-member__text .hs-body { color: var(--body-on-light); max-width: 52ch; margin-top: .25rem; }
+  @media (min-width: 640px) {
+    .team-member { grid-template-columns: clamp(11rem, 22vw, 19rem) minmax(0, 1fr); gap: var(--module); }
+    .team-member__photo { width: 100%; }
   }
 </style>

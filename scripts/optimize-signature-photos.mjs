@@ -10,13 +10,13 @@ const root = join(__dirname, '..');
 const outDir = join(root, 'public', 'email');
 
 const INK = { r: 28, g: 25, b: 23, alpha: 1 };
-const founders = ['frans', 'jan', 'david'];
+const people = ['frans', 'jan', 'david', 'monica'];
 
 async function processImages() {
   await mkdir(outDir, { recursive: true });
 
   // Portraits in the site's mono treatment: grayscale, contrast 1.08.
-  for (const name of founders) {
+  for (const name of people) {
     const outputPath = join(outDir, `${name}.jpg`);
     await sharp(join(root, 'public', 'team', `${name}.webp`))
       .resize(252, 336, { fit: 'cover', position: 'top' })
