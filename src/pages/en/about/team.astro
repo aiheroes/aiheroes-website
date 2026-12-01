@@ -1,7 +1,9 @@
 ---
-// P12 The team, English (docs/relaunch/pages/P12-team.md, phase 7): mirrors /nl/over-ons/team. The
-// three founders, each a second way into the introduction call. Portraits in duotone until the
-// shoot, no advisors, LinkedIn only once filled in; bios from founderText (src/data/team.ts).
+// P12 The team, English (docs/relaunch/pages/P12-team.md, phase 7): mirrors /nl/over-ons/team. A small
+// team, each a specialist: the founders first in a random order, each a second way into the
+// introduction call, then the rest of the team in blocks of the same size, then the AI agents.
+// Portraits in duotone until the shoot, no advisors, LinkedIn only once filled in; texts from
+// founderText and memberText (src/data/team.ts).
 import HsLayout from '../../../layouts/HsLayout.astro';
 import HsPageCover from '../../../components/hs/HsPageCover.astro';
 import HsSection from '../../../components/hs/HsSection.astro';
@@ -9,7 +11,7 @@ import HsSteps from '../../../components/hs/HsSteps.astro';
 import HsCtaBand from '../../../components/hs/HsCtaBand.astro';
 import HsContact from '../../../components/hs/HsContact.astro';
 import HsIcon from '../../../components/hs/HsIcon.astro';
-import { FOUNDERS, FOUNDER_ORDER, TEAM_MEMBERS, founderText, memberText, type FounderId } from '../../../data/team';
+import { FOUNDERS, FOUNDER_ORDER, TEAM_MEMBERS, AGENT_COUNT, founderText, memberText, type FounderId } from '../../../data/team';
 import { zet } from '../../../components/hs/hs';
 
 const crumbs = [{ label: 'Home', href: '/en' }, { label: 'About', href: '/en/about' }];
@@ -22,8 +24,8 @@ const BACKGROUND: Record<FounderId, string> = {
 };
 const ACCENT: Record<FounderId, string> = { 'frans-hoorn': 'red', 'david-homan': 'blue', 'jan-brusse': 'dark' };
 const founders = FOUNDER_ORDER.map((id) => ({ ...FOUNDERS[id], ...founderText(id, 'en') }));
-const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const members = TEAM_MEMBERS.map((m) => ({ ...m, ...memberText(m, 'en') }));
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const persons = founders.map((f) => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -34,13 +36,16 @@ const persons = founders.map((f) => ({
   worksFor: { '@id': 'https://aiheroes.io/#organization' },
   ...(f.linkedin ? { sameAs: [f.linkedin] } : {}),
 }));
+// The agent squares light up in step with the counter: countUp (hs-client) starts 180ms after the
+// reveal and eases out (cubic) over 800ms, so square n lights when the count passes n.
+const cells = Array.from({ length: AGENT_COUNT }, (_, i) => Math.round(180 + 800 * (1 - Math.cbrt(1 - (i + 1) / AGENT_COUNT))));
 ---
 
 <HsLayout
   lang="en"
   title="The team"
-  seoTitle="The team behind AI Heroes: Frans Hoorn, David Homan and Jan Brusse"
-  description="The team behind AI Heroes: Frans Hoorn (business case and strategy), David Homan (software and compliance) and Jan Brusse (training and adoption). From Groningen."
+  seoTitle="The team behind AI Heroes in Groningen"
+  description="The team behind AI Heroes in Groningen: Frans Hoorn, David Homan, Jan Brusse and Monica-Maria Roibu. Business case, software, compliance, training and sales in one team."
   crumbs={crumbs}
   jsonLd={persons}
 >
@@ -48,8 +53,8 @@ const persons = founders.map((f) => ({
     accent="blue"
     crumbs={crumbs}
     current="The team"
-    title="Three founders, | each a part of the *build*"
-    lede="Frans Hoorn, David Homan and Jan Brusse. Each of them leads one part of the same process: the business case, the build and the training of your people. Book a call with whoever fits your question."
+    title="A small team, | each a *specialist*"
+    lede="From business case and software to training and sales, all in one team from Groningen. Book a call with whoever fits your question."
     cta={{ label: 'Book an introduction', href: '#contact' }}
   />
 
@@ -72,24 +77,41 @@ const persons = founders.map((f) => ({
   ))}
   </div>
 
-  <!-- Team members next to the founders: a smaller entry, no calendar button (src/data/team.ts). -->
-  <HsSection title="Also on the *team*">
-    <ul class="team-members">
-      {members.map((m, i) => (
-        <li class="team-member" id={m.id} data-item style={`--i:${i + 1}`}>
-          <div class="team-member__photo"><img src={m.photo} alt={`Portrait of ${m.name}`} width="900" height="1200" loading="lazy" decoding="async" /></div>
-          <div class="team-member__text">
-            <h3 class="hs-title">{zet(m.name)}</h3>
-            <p class="team-member__role">{m.role}</p>
-            <p class="hs-body">{zet(m.bio)}</p>
-            {m.linkedin && <a class="hs-link" href={m.linkedin} target="_blank" rel="noopener">LinkedIn<HsIcon name="arrow-up-right" /></a>}
+  {members.map((m, i) => (
+    <section class:list={['team-person', { 'is-reverse': (founders.length + i) % 2 === 1 }]} id={m.id} data-reveal>
+      <div class="team-person__photo"><img src={m.photo} alt={`Portrait of ${m.name}`} width="900" height="1200" loading="lazy" decoding="async" /></div>
+      <div class="team-person__text">
+        <p class={`team-person__tag on-${m.accent}`} data-item>{m.role}</p>
+        <h2 class="hs-d-s" data-item style="--i:1">{m.name}</h2>
+        <p class="hs-body-l" data-item style="--i:2">{zet(m.bio)}</p>
+        <p class="hs-body team-person__bg" data-item style="--i:3">{zet(m.background)}</p>
+        {m.linkedin && (
+          <div class="team-person__actions" data-item style="--i:4">
+            <a class="hs-link" href={m.linkedin} target="_blank" rel="noopener">LinkedIn<HsIcon name="arrow-up-right" /></a>
           </div>
-        </li>
-      ))}
-    </ul>
-  </HsSection>
+        )}
+      </div>
+    </section>
+  ))}
 
-  <HsSection tone="paper" title="How we *work together*" lede="In a start sprint and a build, the three roles come together. You have one contact person per phase.">
+  <!-- The agents as the last member of the team: one square per agent, lit in step with the count. -->
+  <section class="hs-sec on-dark team-agents" id="ai-agents" data-reveal>
+    <div class="hs-wrap team-agents__grid">
+      <div class="team-agents__text">
+        <h2 class="team-agents__title" data-item>
+          <span class="team-agents__num"><span class="team-agents__plus">+</span><span data-count={AGENT_COUNT}>{AGENT_COUNT}</span></span>
+          <span class="team-agents__label">AI agents</span>
+        </h2>
+        <p class="hs-body-l" data-item style="--i:1">{zet('They take minutes, line up tasks and make reports and slide decks. We use what we build.')}</p>
+      </div>
+      <div class="team-agents__cells" aria-hidden="true">
+        {cells.map((d) => <span class="team-agents__cell" style={`--d:${d}ms`} />)}
+        <span class="team-agents__cell team-agents__cell--next" style="--d:1180ms"><HsIcon name="plus" /></span>
+      </div>
+    </div>
+  </section>
+
+  <HsSection tone="paper" title="How we *work together*" lede="In a start sprint and a build, the disciplines come together. You have one contact person per phase.">
     <HsSteps
       items={[
         { label: 'Frans', title: 'Intake and business case', text: 'What needs to be built, what it costs and what it returns. The start sprint begins with Frans.' },
@@ -132,15 +154,23 @@ const persons = founders.map((f) => ({
     :global(.hs-js) .team-person:not(.is-in) .team-person__photo img { clip-path: none; }
   }
 
-  .team-members { display: grid; gap: max(2.5rem, var(--module)); max-width: 64rem; }
-  .team-member { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
-  .team-member__photo { position: relative; width: min(100%, 15rem); aspect-ratio: 3 / 4; overflow: hidden; background: var(--dark); }
-  .team-member__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: contrast(1.05) url(#hs-duo-blue); }
-  .team-member__text { display: grid; gap: .75rem; justify-items: start; }
-  .team-member__role { font-weight: 600; color: var(--micro-on-light); margin-top: -.25rem; }
-  .team-member__text .hs-body { color: var(--body-on-light); max-width: 52ch; margin-top: .25rem; }
-  @media (min-width: 640px) {
-    .team-member { grid-template-columns: clamp(11rem, 22vw, 19rem) minmax(0, 1fr); gap: var(--module); }
-    .team-member__photo { width: 100%; }
+  .team-agents__grid { display: grid; gap: max(2.5rem, var(--module)); align-items: center; }
+  .team-agents__title { display: grid; gap: .5rem; }
+  .team-agents__num { font-size: clamp(5rem, 2.5rem + 9vw, 11rem); font-weight: 800; line-height: .9; letter-spacing: -0.04em; font-feature-settings: 'cv08', 'tnum'; }
+  .team-agents__plus { color: var(--red); }
+  .team-agents__label { font-size: clamp(1.75rem, 1.1rem + 1.8vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+  .team-agents__text .hs-body-l { color: var(--body-on-dark); max-width: 30ch; margin-top: 1.5rem; }
+  .team-agents__cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(6px, .75vw, 12px); width: 100%; max-width: 38rem; }
+  .team-agents__cell { display: grid; place-items: center; aspect-ratio: 1; background: var(--light); box-shadow: inset 0 0 0 1.5px var(--rule-on-dark); transition: background-color .3s var(--ease) var(--d, 0ms); }
+  .team-agents__cell--next { background: var(--red); color: var(--light); box-shadow: none; }
+  .team-agents__cell--next :global(.hs-icon) { width: 55%; height: 55%; transition: opacity .3s var(--ease) var(--d, 0ms); }
+  :global(.hs-js) .team-agents:not(.is-in) .team-agents__cell { background: transparent; }
+  :global(.hs-js) .team-agents:not(.is-in) .team-agents__cell--next :global(.hs-icon) { opacity: 0; }
+  @media (min-width: 900px) {
+    .team-agents__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .team-agents__cells { justify-self: end; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .team-agents__cell, .team-agents__cell--next :global(.hs-icon) { transition: none; }
   }
 </style>

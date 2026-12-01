@@ -73,19 +73,25 @@ export const FOUNDERS: Record<FounderId, Founder> = {
 export const FOUNDER_ORDER: FounderId[] = ['frans-hoorn', 'david-homan', 'jan-brusse'];
 
 /**
- * Team members next to the founders: a smaller entry under the founder blocks on the team page,
- * without a calendar button, contact role or Person schema. Contact cards, author boxes and job
- * contacts stay with FOUNDERS. No end dates on the site.
+ * The rest of the team. On the team page each gets a block as large as a founder's, after the
+ * founders (who come first, in a random order), without a calendar button or Person schema.
+ * Contact cards, author boxes and job contacts stay with FOUNDERS. No end dates or "intern"
+ * on the site: people look her up when she calls (Frans, 2026-12-01).
  */
 export interface TeamMember {
   id: string;
   name: string;
+  /** The tag above the name: the member's discipline. */
   role: string;
+  /** Tag colour: sales sits with business case and strategy, so red. */
+  accent: 'red' | 'blue' | 'dark';
   bio: string;
+  /** One line of background (study, earlier work). */
+  background: string;
   photo: string;
   /** Profile URL; rendered only once it is filled in. */
   linkedin?: string;
-  en: { role: string; bio: string };
+  en: { role: string; bio: string; background: string };
 }
 
 export const TEAM_MEMBERS: TeamMember[] = [
@@ -94,19 +100,25 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'monica-roibu',
     name: 'Monica-Maria Roibu',
     role: 'Sales en business development',
-    bio: 'Monica ondersteunt de oprichters in sales en business development. Ze studeerde af in Technology Law and Innovation aan de Rijksuniversiteit Groningen, met de focus op gegevensbescherming en AI, en volgt in deeltijd de master International Business Law aan Tilburg University.',
+    accent: 'red',
+    bio: 'Monica werkt in sales en business development, met kennis van hoe bedrijven AI-tools veilig en volgens de regels invoeren.',
+    background: 'Studeerde af in Technology Law and Innovation aan de Rijksuniversiteit Groningen, met de focus op gegevensbescherming en AI, en volgt in deeltijd de master International Business Law aan Tilburg University.',
     photo: '/team/monica.webp',
     en: {
       role: 'Sales and business development',
-      bio: "Monica supports the founders in sales and business development. She graduated in Technology Law and Innovation from the University of Groningen, focusing on data protection and AI, and is doing a part-time master’s in International Business Law at Tilburg University.",
+      bio: 'Monica works in sales and business development, and knows how companies can bring in AI tools safely and within the rules.',
+      background: 'Graduated in Technology Law and Innovation from the University of Groningen, focusing on data protection and AI, and is doing a part-time master’s in International Business Law at Tilburg University.',
     },
   },
 ];
 
-/** A team member's role and bio in the page's language. */
+/** A team member's role, bio and background in the page's language. */
 export function memberText(m: TeamMember, lang: 'nl' | 'en') {
-  return lang === 'en' ? m.en : { role: m.role, bio: m.bio };
+  return lang === 'en' ? m.en : { role: m.role, bio: m.bio, background: m.background };
 }
+
+/** The AI agents that work with the team (Frans, 2026-12-01: "+30"). */
+export const AGENT_COUNT = 30;
 
 /** A founder's role, hint and bio in the page's language. */
 export function founderText(id: FounderId, lang: 'nl' | 'en') {
