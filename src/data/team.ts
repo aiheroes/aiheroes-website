@@ -1,5 +1,6 @@
 // The three founders: contact cards, author boxes, the team page and Person schema. Bios are written
-// by Claude and approved once by each founder (docs/relaunch/01-besluiten.md §5).
+// by Claude and approved once by each founder (docs/relaunch/01-besluiten.md §5). Other team members
+// (TEAM_MEMBERS, below) only appear on the team page.
 
 export type FounderId = 'frans-hoorn' | 'david-homan' | 'jan-brusse';
 
@@ -70,6 +71,42 @@ export const FOUNDERS: Record<FounderId, Founder> = {
 };
 
 export const FOUNDER_ORDER: FounderId[] = ['frans-hoorn', 'david-homan', 'jan-brusse'];
+
+/**
+ * Team members next to the founders: a smaller entry under the founder blocks on the team page,
+ * without a calendar button, contact role or Person schema. Contact cards, author boxes and job
+ * contacts stay with FOUNDERS. No end dates on the site.
+ */
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  photo: string;
+  /** Profile URL; rendered only once it is filled in. */
+  linkedin?: string;
+  en: { role: string; bio: string };
+}
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    // Since 1 December 2026; hired by Jan, works with all three founders.
+    id: 'monica-roibu',
+    name: 'Monica-Maria Roibu',
+    role: 'Sales en business development',
+    bio: 'Monica ondersteunt de oprichters in sales en business development. Ze studeerde af in Technology Law and Innovation aan de Rijksuniversiteit Groningen, met de focus op gegevensbescherming en AI, en volgt in deeltijd de master International Business Law aan Tilburg University.',
+    photo: '/team/monica.webp',
+    en: {
+      role: 'Sales and business development',
+      bio: "Monica supports the founders in sales and business development. She graduated in Technology Law and Innovation from the University of Groningen, focusing on data protection and AI, and is doing a part-time master’s in International Business Law at Tilburg University.",
+    },
+  },
+];
+
+/** A team member's role and bio in the page's language. */
+export function memberText(m: TeamMember, lang: 'nl' | 'en') {
+  return lang === 'en' ? m.en : { role: m.role, bio: m.bio };
+}
 
 /** A founder's role, hint and bio in the page's language. */
 export function founderText(id: FounderId, lang: 'nl' | 'en') {

@@ -9,7 +9,7 @@ import HsSteps from '../../../components/hs/HsSteps.astro';
 import HsCtaBand from '../../../components/hs/HsCtaBand.astro';
 import HsContact from '../../../components/hs/HsContact.astro';
 import HsIcon from '../../../components/hs/HsIcon.astro';
-import { FOUNDERS, FOUNDER_ORDER, founderText, type FounderId } from '../../../data/team';
+import { FOUNDERS, FOUNDER_ORDER, TEAM_MEMBERS, founderText, memberText, type FounderId } from '../../../data/team';
 import { zet } from '../../../components/hs/hs';
 
 const crumbs = [{ label: 'Home', href: '/en' }, { label: 'About', href: '/en/about' }];
@@ -23,6 +23,7 @@ const BACKGROUND: Record<FounderId, string> = {
 const ACCENT: Record<FounderId, string> = { 'frans-hoorn': 'red', 'david-homan': 'blue', 'jan-brusse': 'dark' };
 const founders = FOUNDER_ORDER.map((id) => ({ ...FOUNDERS[id], ...founderText(id, 'en') }));
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const members = TEAM_MEMBERS.map((m) => ({ ...m, ...memberText(m, 'en') }));
 const persons = founders.map((f) => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -71,6 +72,23 @@ const persons = founders.map((f) => ({
   ))}
   </div>
 
+  <!-- Team members next to the founders: a smaller entry, no calendar button (src/data/team.ts). -->
+  <HsSection title="Also on the *team*">
+    <ul class="team-members">
+      {members.map((m, i) => (
+        <li class="team-member" id={m.id} data-item style={`--i:${i + 1}`}>
+          <div class="team-member__photo"><img src={m.photo} alt={`Portrait of ${m.name}`} width="900" height="1200" loading="lazy" decoding="async" /></div>
+          <div class="team-member__text">
+            <h3 class="hs-title">{zet(m.name)}</h3>
+            <p class="team-member__role">{m.role}</p>
+            <p class="hs-body">{zet(m.bio)}</p>
+            {m.linkedin && <a class="hs-link" href={m.linkedin} target="_blank" rel="noopener">LinkedIn<HsIcon name="arrow-up-right" /></a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </HsSection>
+
   <HsSection tone="paper" title="How we *work together*" lede="In a start sprint and a build, the three roles come together. You have one contact person per phase.">
     <HsSteps
       items={[
@@ -85,7 +103,7 @@ const persons = founders.map((f) => ({
     </p>
   </HsSection>
 
-  <HsCtaBand tone="dark" title="Work at *AI Heroes*?" text="The team is growing. We are looking for an AI Builder and interns in sales and marketing." cta={{ label: 'See the vacancies', href: '/en/careers' }} />
+  <HsCtaBand tone="dark" title="Work at *AI Heroes*?" text="The team is growing. We are looking for an AI Builder and a marketing intern." cta={{ label: 'See the vacancies', href: '/en/careers' }} />
 
   <HsContact intent="kennismaking" />
 </HsLayout>
@@ -112,5 +130,17 @@ const persons = founders.map((f) => ({
   .team-person .team-person__photo img { clip-path: inset(0 0 0 0); transition: clip-path .9s var(--ease); }
   @media (prefers-reduced-motion: reduce) {
     :global(.hs-js) .team-person:not(.is-in) .team-person__photo img { clip-path: none; }
+  }
+
+  .team-members { display: grid; gap: max(2.5rem, var(--module)); max-width: 64rem; }
+  .team-member { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+  .team-member__photo { position: relative; width: min(100%, 15rem); aspect-ratio: 3 / 4; overflow: hidden; background: var(--dark); }
+  .team-member__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: contrast(1.05) url(#hs-duo-blue); }
+  .team-member__text { display: grid; gap: .75rem; justify-items: start; }
+  .team-member__role { font-weight: 600; color: var(--micro-on-light); margin-top: -.25rem; }
+  .team-member__text .hs-body { color: var(--body-on-light); max-width: 52ch; margin-top: .25rem; }
+  @media (min-width: 640px) {
+    .team-member { grid-template-columns: clamp(11rem, 22vw, 19rem) minmax(0, 1fr); gap: var(--module); }
+    .team-member__photo { width: 100%; }
   }
 </style>

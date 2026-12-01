@@ -463,6 +463,16 @@
       "statusCode": 301
     },
     {
+      "source": "/nl/vacatures/sales-intern",
+      "destination": "/nl/vacatures",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/careers/sales-intern",
+      "destination": "/en/careers",
+      "statusCode": 301
+    },
+    {
       "source": "/pers",
       "destination": "/nl/pers",
       "statusCode": 301
