@@ -1,6 +1,7 @@
-// Open positions (docs/relaunch/pages/P13-vacatures.md, H4-vacaturedetails.md). Three are open
-// (01-besluiten §24): the AI Builder and the two internships; the AI Trainer closed. No salary
-// indication, one founder as contact per position, candidates from Groningen and the region only.
+// Open positions (docs/relaunch/pages/P13-vacatures.md, H4-vacaturedetails.md). Two are open
+// (01-besluiten §24): the AI Builder and the marketing internship; the AI Trainer and the sales
+// internship closed. No salary indication, one founder as contact per position, candidates from
+// Groningen and the region only.
 // validThrough stays empty (no end date, §17); remove a position here when it closes, so its
 // JobPosting disappears with it, and 301 its URL in vercel.json.
 
@@ -91,62 +92,6 @@ export const JOBS: Job[] = [
         'Working with the latest models, including European and local ones',
         'A personal development budget',
         'Flexible hours and a desk at our office in Groningen',
-      ],
-    },
-  },
-  {
-    id: 'sales-intern',
-    title: 'Stagiair sales en business development',
-    team: 'Business case en strategie',
-    location: 'Groningen',
-    hours: '32 tot 40 uur per week',
-    type: 'Stage, minimaal vijf maanden',
-    employment: ['INTERN'],
-    datePosted: '2026-10-29',
-    contact: 'frans-hoorn',
-    summary: 'Je helpt nieuwe klanten binnenhalen, van het eerste gesprek tot een voorstel voor een startsprint.',
-    description: [
-      'AI Heroes bouwt AI-toepassingen die teams elke dag gebruiken, vanuit Groningen. De eerste stap bij elke bouw is een startsprint van zes dagen.',
-      'Als stagiair sales en business development zoek je organisaties met een concreet proces dat beter kan, voer je eerste gesprekken en bereid je voorstellen voor. Je gebruikt daarbij zelf AI-tools, voor onderzoek en voorstellen. Je werkt direct samen met de drie oprichters en krijgt veel verantwoordelijkheid.',
-    ],
-    requirements: [
-      'Je studeert Commerciële Economie, International Business of iets vergelijkbaars (hbo of bachelor) en loopt deze stage voor je opleiding',
-      'Je bent proactief en pakt zonder aarzelen de telefoon',
-      'Je spreekt en schrijft vloeiend Nederlands',
-      'Je hebt affiniteit met technologie en AI',
-      'Je woont in Groningen of in de regio',
-      'Je bent minimaal vijf maanden beschikbaar, 32 tot 40 uur per week',
-    ],
-    offerings: [
-      'Direct samenwerken met de drie oprichters',
-      'Veel ruimte voor eigen initiatief',
-      'Een stagevergoeding',
-      'Een plek op ons kantoor in Groningen',
-    ],
-    en: {
-      title: 'Sales and business development intern',
-      team: 'Business case and strategy',
-      location: 'Groningen',
-      hours: '32 to 40 hours a week',
-      type: 'Internship, at least five months',
-      summary: 'You help win new clients, from the first conversation to a proposal for a start sprint.',
-      description: [
-        'AI Heroes builds AI tools that teams use every day, from Groningen. The first step of every build is a six-day start sprint.',
-        'As our sales and business development intern you find organisations with a concrete process that could work better, hold first conversations and prepare proposals. You use AI tools yourself for the research and the proposals. You work directly with the three founders and get a lot of ownership.',
-      ],
-      requirements: [
-        'You study Commercial Economics, International Business or something similar (applied sciences or bachelor level) and do this internship as part of your degree',
-        'You are proactive and pick up the phone without hesitating',
-        'You speak and write Dutch fluently',
-        'You have an affinity with technology and AI',
-        'You live in or near Groningen',
-        'You are available for at least five months, 32 to 40 hours a week',
-      ],
-      offerings: [
-        'Working directly with the three founders',
-        'Plenty of room for your own initiative',
-        'An internship allowance',
-        'A desk at our office in Groningen',
       ],
     },
   },
